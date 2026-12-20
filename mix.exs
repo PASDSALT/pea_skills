@@ -4,7 +4,14 @@ defmodule PeaSkills.MixProject do
   def project do
     [
       app: :pea_skills,
-      version: "0.1.0",
+      version: "0.1.1",
+      description: "Load Agent Skills and make them available to Pea sessions.",
+      source_url: "https://github.com/PASDSALT/pea_skills",
+      package: [
+        licenses: ["MIT"],
+        links: %{"GitHub" => "https://github.com/PASDSALT/pea_skills"},
+        files: ~w(lib mix.exs README.md LICENSE .formatter.exs guides)
+      ],
       elixir: "~> 1.20",
       start_permanent: Mix.env() == :prod,
       deps: deps(),
@@ -26,7 +33,7 @@ defmodule PeaSkills.MixProject do
 
   defp deps do
     [
-      {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
+      {:pea, "~> 0.1.1"},
       # SKILL.md frontmatter.
       {:yaml_elixir, "~> 2.13.1"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
@@ -53,6 +60,7 @@ defmodule PeaSkills.MixProject do
   defp docs do
     [
       main: "readme",
+      source_ref: "v0.1.1",
       extras: [
         "README.md",
         "guides/howtos/how-to-give-a-session-skills.md"

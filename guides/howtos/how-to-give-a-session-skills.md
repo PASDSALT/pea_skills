@@ -124,4 +124,4 @@ A subagent starts with no tools from its parent. Add the skill tool to its type:
  }}
 ```
 
-See [How to run a subagent](https://github.com/PASDSALT/pea/blob/v0.1.0/guides/howtos/how-to-run-a-subagent.md).
+See [How to run a subagent](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-run-a-subagent.md).

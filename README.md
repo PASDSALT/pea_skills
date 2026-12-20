@@ -33,8 +33,8 @@ Add `:pea` and `:pea_skills` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, github: "PASDSALT/pea", tag: "v0.1.0"},
-    {:pea_skills, github: "PASDSALT/pea_skills", tag: "v0.1.0"}
+    {:pea, "~> 0.1.1"},
+    {:pea_skills, "~> 0.1.1"}
   ]
 end
 ```
@@ -105,5 +105,5 @@ The MIT License covers Pea.Skills's original code, tests, and documentation in t
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, pinned at `v0.1.0`) and [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), along with Pea's Hex dependencies.
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`) and [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), along with Pea's Hex dependencies.
 - **Development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).
