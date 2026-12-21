@@ -33,15 +33,15 @@ Add `:pea` and `:pea_skills` to your `mix.exs` dependencies:
 ```elixir
 def deps do
   [
-    {:pea, "~> 0.1.1"},
-    {:pea_skills, "~> 0.1.1"}
+    {:pea, "~> 0.2.0"},
+    {:pea_skills, "~> 0.2.0"}
   ]
 end
 ```
 
-### Offline quickstart (no `llama-server` or API keys needed)
+### Offline quickstart (no model server or API keys needed)
 
-This self-contained snippet writes a temporary `SKILL.md`, loads it with `Pea.Skill.load/1`, starts a Pea session configured with `Pea.Tool.Skill`, and calls the tool directly via `Pea.Tool.run/3` to print the skill's formatted instructions. It makes no model calls and needs no running `llama-server` or API credentials:
+This self-contained snippet writes a temporary `SKILL.md`, loads it with `Pea.Skill.load/1`, starts a Pea session configured with `Pea.Tool.Skill`, and calls the tool directly via `Pea.Tool.run/3` to print the skill's formatted instructions. It makes no model calls and needs no running model server or API credentials:
 
 ```elixir
 root =
@@ -63,7 +63,7 @@ try do
 
   {[skill], []} = Pea.Skill.load(root)
   tool = {Pea.Tool.Skill, skills: [skill]}
-  model = Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b")
+  model = Pea.Model.new(Pea.API.LocalMessages, "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M")
   {:ok, session} = Pea.start_session(model: model, tools: [tool])
 
   try do
@@ -105,5 +105,5 @@ The MIT License covers Pea.Skills's original code, tests, and documentation in t
 
 Mix fetches dependencies separately, each under its own license:
 
-- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.1.1`) and [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), along with Pea's Hex dependencies.
+- **Runtime:** [pea](https://github.com/PASDSALT/pea) (MIT, `~> 0.2.0`) and [yaml_elixir](https://hex.pm/packages/yaml_elixir) (MIT, with transitive dependency [yamerl](https://hex.pm/packages/yamerl), BSD 2-Clause), along with Pea's Hex dependencies.
 - **Development and test:** [credo](https://hex.pm/packages/credo) (MIT), [dialyxir](https://hex.pm/packages/dialyxir) (Apache 2.0), and [ex_doc](https://hex.pm/packages/ex_doc) (Apache 2.0).

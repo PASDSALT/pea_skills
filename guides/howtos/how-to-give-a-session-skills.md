@@ -33,8 +33,8 @@ Run `scripts/extract.sh <file>` and read its output.
 
 Write paths relative to the skill's directory. The session examples below assume
 you supply your own executable `scripts/extract.sh` inside `skills/pdf-tools/`, a
-sample `report.pdf` in the session's workspace, and a local `llama-server`
-serving `qwen3-8b` on port `8080`.
+sample `report.pdf` in the session's workspace, and a local Messages server such
+as Splash serving `unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M` on port `8000`.
 
 ## Load the skills
 
@@ -56,7 +56,7 @@ name keep the first. See `t:Pea.Skill.load_warning/0` for every reason.
 Pass the skills to `Pea.Tool.Skill`. Give the model a tool that runs commands too:
 
 ```elixir
-model = Pea.Model.new(Pea.API.LlamaCpp, "qwen3-8b")
+model = Pea.Model.new(Pea.API.LocalMessages, "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M")
 
 {:ok, session} =
   Pea.start_session(
@@ -91,9 +91,9 @@ other.
 ## Mount skills in an env
 
 A skill's scripts and references run inside the session's env. When using an
-isolated `Pea.Env` driver that restricts host filesystem access (such as a
-separate Bubblewrap env driver package, once published, or your own `Pea.Env`
-implementation), pass `Pea.Skill.dirs/1` as `:read_only` paths so the model can
+isolated `Pea.Env` driver that restricts host filesystem access (such as
+[pea_env_bubblewrap](https://github.com/PASDSALT/pea_env_bubblewrap) or your own
+`Pea.Env` implementation), pass `Pea.Skill.dirs/1` as `:read_only` paths so the model can
 read and run skill files inside the env:
 
 ```elixir
@@ -124,4 +124,4 @@ A subagent starts with no tools from its parent. Add the skill tool to its type:
  }}
 ```
 
-See [How to run a subagent](https://github.com/PASDSALT/pea/blob/v0.1.1/guides/howtos/how-to-run-a-subagent.md).
+See [How to run a subagent](https://github.com/PASDSALT/pea/blob/v0.2.0/guides/howtos/how-to-run-a-subagent.md).
